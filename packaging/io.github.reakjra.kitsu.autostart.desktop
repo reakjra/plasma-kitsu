@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kitsu
+Exec=plasma-kitsu --background
+Icon=io.github.reakjra.kitsu
+OnlyShowIn=KDE;
+NoDisplay=true

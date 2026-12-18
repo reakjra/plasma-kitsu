@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Kitsu
+Comment=reakjra's kde utility tools
+Exec=plasma-kitsu settings
+Icon=io.github.reakjra.kitsu
+Categories=Qt;KDE;Utility;
+StartupNotify=false
+Actions=Glyphs;Translate;Overlay;
+
+[Desktop Action Glyphs]
+Name=Glyph Picker
+Exec=plasma-kitsu glyphs
+X-KDE-Shortcuts=Meta+Alt+.
+
+[Desktop Action Translate]
+Name=Translate Screen
+Exec=plasma-kitsu translate
+X-KDE-Shortcuts=Meta+Alt+T
+
+[Desktop Action Overlay]
+Name=Toggle Overlay
+Exec=plasma-kitsu overlay
+X-KDE-Shortcuts=Meta+Alt+G

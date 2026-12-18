@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Description": "Keeps a fullscreen window above the panel while a Kitsu overlay has the focus",
+        "EnabledByDefault": true,
+        "Icon": "io.github.reakjra.kitsu",
+        "Id": "plasma-kitsu",
+        "License": "GPL-3.0-or-later",
+        "Name": "Kitsu",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "javascript"
+}

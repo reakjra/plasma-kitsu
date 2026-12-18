@@ -1,0 +1,12 @@
+[package]
+name = "kitsu-sysinfo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+libc = "0.2"
+libloading = "0.8"
+
+[lints]
+workspace = true

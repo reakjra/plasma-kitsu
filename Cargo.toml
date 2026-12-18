@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["crates/kitsu", "crates/kitsu-core", "crates/kitsu-sysinfo"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.clippy]
+absolute_paths = "warn"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+[profile.dev.package."*"]
+opt-level = 2
