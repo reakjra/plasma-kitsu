@@ -15,5 +15,6 @@ pub mod overlay_layout;
 pub mod process_model;
 pub mod remote;
 pub mod resource_feed;
+pub mod screen_colors;
 pub mod screen_translator;
 pub mod settings;

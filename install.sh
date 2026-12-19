@@ -48,7 +48,7 @@ check_requirements() {
 install_launcher() {
     local source=packaging/$id.desktop action section name shortcut
     local edits=(-e "s|^Exec=$app|Exec=$binary|")
-    for action in Glyphs Translate Overlay; do
+    for action in Glyphs Translate Color Overlay; do
         section="/^\[Desktop Action $action\]/,/^$/"
         name=$(sed -n "$section s/^Name=//p" "$source")
         shortcut=$(sed -n "$section s/^X-KDE-Shortcuts=//p" "$source")

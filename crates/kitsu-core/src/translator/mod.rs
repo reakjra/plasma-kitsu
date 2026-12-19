@@ -1,4 +1,3 @@
-mod capture;
 mod colors;
 mod engines;
 mod http;
@@ -8,9 +7,9 @@ use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
 
 use crate::APP_NAME;
+use crate::capture::Capture;
 use crate::keyring::ApiKeys;
 
-pub use capture::{Capture, Screen};
 pub use colors::Colors;
 pub use engines::Engine;
 pub use ocr::{OcrBackend, Paragraph, Point};

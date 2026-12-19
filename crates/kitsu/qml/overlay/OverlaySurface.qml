@@ -62,7 +62,7 @@ OverlayWindow {
                 active: root.overlay.openWidgets.includes(modelData.identifier)
                 z: item?.active ? 2 : 1
 
-                Component.onCompleted: setSource(`${modelData.identifier.charAt(0).toUpperCase()}${modelData.identifier.slice(1)}Widget.qml`, {
+                Component.onCompleted: setSource(modelData.source, {
                     overlay: root.overlay,
                     canvas: canvas,
                     identifier: modelData.identifier,

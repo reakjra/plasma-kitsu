@@ -16,6 +16,16 @@ Item {
         giveUpTimer.restart();
     }
 
+    function findScreen(callback: var): void {
+        root.find(screenName => callback(JSON.stringify(Application.screens.map(screen => ({
+                        name: screen.name,
+                        x: screen.virtualX,
+                        y: screen.virtualY,
+                        width: screen.width,
+                        height: screen.height
+                    }))), screenName));
+    }
+
     function report(screenName: string, position: point, found: bool): void {
         if (!root.searching)
             return;

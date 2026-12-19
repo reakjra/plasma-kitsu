@@ -8,14 +8,15 @@ use serde::Deserialize;
 use tempfile::{Builder, TempDir};
 
 use crate::APP_NAME;
+use crate::color::Color;
 
-#[derive(Debug, Clone, PartialEq, Deserialize)]
-pub struct Screen {
-    pub name: String,
-    pub x: f64,
-    pub y: f64,
-    pub width: f64,
-    pub height: f64,
+#[derive(Deserialize)]
+struct Screen {
+    name: String,
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
 }
 
 pub struct Capture {
@@ -26,7 +27,8 @@ pub struct Capture {
 }
 
 impl Capture {
-    pub fn take(screens: &[Screen], wanted: &str) -> Result<Self> {
+    pub fn take(screens_json: &str, wanted: &str) -> Result<Self> {
+        let screens: Vec<Screen> = serde_json::from_str(screens_json).context("bad screen list")?;
         let screen = screens
             .iter()
             .find(|screen| screen.name == wanted)
@@ -48,7 +50,7 @@ impl Capture {
             String::from_utf8_lossy(&output.stderr).trim()
         );
 
-        Self::from_desktop(image::open(&desktop)?, screen, screens, dir)
+        Self::from_desktop(image::open(&desktop)?, screen, &screens, dir)
     }
 
     fn from_desktop(
@@ -87,5 +89,15 @@ impl Capture {
 
     pub fn path(&self) -> &Path {
         &self.path
+    }
+
+    pub fn url(&self) -> String {
+        format!("file://{}", self.path.display())
+    }
+
+    pub fn pixel(&self, x: i32, y: i32) -> Option<Color> {
+        self.image
+            .get_pixel_checked(x.try_into().ok()?, y.try_into().ok()?)
+            .copied()
     }
 }

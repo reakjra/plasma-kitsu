@@ -1,8 +1,42 @@
 use std::env;
+use std::fs::{read_dir, read_to_string};
 use std::path::{Path, PathBuf};
 
 use cxx_qt_build::{CxxQtBuilder, QmlModule};
 use kushi::{Kind, ObjectBridge, stage_files};
+
+const BRIDGE_ATTRIBUTES: [&str; 2] = ["#[cxx::bridge", "#[cxx_qt::bridge"];
+
+fn source_files(dir: &Path, extension: &str) -> Vec<PathBuf> {
+    println!("cargo::rerun-if-changed={}", dir.display());
+    let mut files = files_with_extension(dir, extension);
+    files.sort();
+    files
+}
+
+fn declares_bridge(path: &Path) -> bool {
+    let body = read_to_string(path)
+        .unwrap_or_else(|error| panic!("cannot read {}: {error}", path.display()));
+    BRIDGE_ATTRIBUTES
+        .iter()
+        .any(|attribute| body.contains(attribute))
+}
+
+fn files_with_extension(dir: &Path, extension: &str) -> Vec<PathBuf> {
+    read_dir(dir)
+        .unwrap_or_else(|error| panic!("cannot read {}: {error}", dir.display()))
+        .map(|entry| entry.expect("cannot read a folder entry").path())
+        .flat_map(|path| {
+            if path.is_dir() {
+                files_with_extension(&path, extension)
+            } else if path.extension().is_some_and(|found| found == extension) {
+                vec![path]
+            } else {
+                Vec::new()
+            }
+        })
+        .collect()
+}
 
 fn settings_bridge(out_dir: &Path) -> PathBuf {
     ObjectBridge::new("SettingsBridge")
@@ -27,6 +61,12 @@ fn settings_bridge(out_dir: &Path) -> PathBuf {
             "Translator",
             "translator",
             "translator_changed",
+        )
+        .json_accessor(
+            "color_picker",
+            "ColorPicker",
+            "color_picker",
+            "color_picker_changed",
         )
         .json_accessor("overlay", "Overlay", "overlay", "overlay_changed")
         .json_accessor("resources", "Resources", "resources", "resources_changed")
@@ -60,70 +100,13 @@ fn overlay_layout_bridge(out_dir: &Path) -> PathBuf {
 
 fn main() {
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR must be set"));
-    let staged = stage_files(
-        [
-            "src/bridge/active_output.rs",
-            "src/bridge/api_keyring.rs",
-            "src/bridge/app_icon_lookup.rs",
-            "src/bridge/application.rs",
-            "src/bridge/audio_spectrum.rs",
-            "src/bridge/crosshair_code.rs",
-            "src/bridge/fps_limit.rs",
-            "src/bridge/glyph_model.rs",
-            "src/bridge/heap.rs",
-            "src/bridge/input_region.rs",
-            "src/bridge/local_path.rs",
-            "src/bridge/notes_file.rs",
-            "src/bridge/process_model.rs",
-            "src/bridge/remote.rs",
-            "src/bridge/resource_feed.rs",
-            "src/bridge/screen_translator.rs",
-        ],
-        &out_dir,
-    );
+    let bridges = source_files(Path::new("src/bridge"), "rs")
+        .into_iter()
+        .filter(|path| declares_bridge(path));
+    let qml_files = source_files(Path::new("qml"), "qml");
 
-    CxxQtBuilder::new_qml_module(QmlModule::new("kitsu").qml_files([
-        "qml/Main.qml",
-        "qml/Crosshair.qml",
-        "qml/CrosshairWidget.qml",
-        "qml/CursorFinder.qml",
-        "qml/FadeAnimation.qml",
-        "qml/FlatTab.qml",
-        "qml/FloatingImageWidget.qml",
-        "qml/FloatingPanel.qml",
-        "qml/FpsLimitFiles.qml",
-        "qml/FpsLimiterWidget.qml",
-        "qml/GlyphGrid.qml",
-        "qml/GlyphPicker.qml",
-        "qml/GlyphPickerPage.qml",
-        "qml/GlyphPickerWindow.qml",
-        "qml/GlyphSourceCard.qml",
-        "qml/Graph.qml",
-        "qml/MaskedBlur.qml",
-        "qml/MediaWidget.qml",
-        "qml/MemoryCleaner.qml",
-        "qml/NotesWidget.qml",
-        "qml/Overlay.qml",
-        "qml/OverlayPage.qml",
-        "qml/OverlaySurface.qml",
-        "qml/OverlayWidget.qml",
-        "qml/OverlayWindow.qml",
-        "qml/PathDialog.qml",
-        "qml/PlayerPicker.qml",
-        "qml/ProcessMonitorWidget.qml",
-        "qml/ProcessRow.qml",
-        "qml/ResourcesWidget.qml",
-        "qml/ScreenTranslatorPage.qml",
-        "qml/ScreenTranslatorWindow.qml",
-        "qml/RowOrderCard.qml",
-        "qml/SqueezedText.qml",
-        "qml/ThinScrollBar.qml",
-        "qml/TitleButton.qml",
-        "qml/VolumeMixerWidget.qml",
-        "qml/VolumeStream.qml",
-        "qml/WidgetCard.qml",
-    ]))
-    .files(staged)
-    .files([settings_bridge(&out_dir), overlay_layout_bridge(&out_dir)])
-    .build();
+    CxxQtBuilder::new_qml_module(QmlModule::new("kitsu").qml_files(qml_files))
+        .files(stage_files(bridges, &out_dir))
+        .files([settings_bridge(&out_dir), overlay_layout_bridge(&out_dir)])
+        .build();
 }

@@ -11,6 +11,10 @@ QtObject {
         settings: root.settings
     }
 
+    readonly property ColorPicker colorPicker: ColorPicker {
+        settings: root.settings
+    }
+
     readonly property Overlay overlay: Overlay {
         settings: root.settings
         onSettingsRequested: root.configuration.open("overlay")
@@ -46,13 +50,7 @@ QtObject {
         if (root.finder.searching)
             return;
         root.settings.reloadFromDisk();
-        root.finder.find(screenName => root.translator.toggle(JSON.stringify(Application.screens.map(screen => ({
-                        name: screen.name,
-                        x: screen.virtualX,
-                        y: screen.virtualY,
-                        width: screen.width,
-                        height: screen.height
-                    }))), screenName));
+        root.finder.findScreen((screensJson, screenName) => root.translator.toggle(screensJson, screenName));
     }
 
     readonly property KirigamiSettings.ConfigurationView configuration: KirigamiSettings.ConfigurationView {
@@ -78,6 +76,15 @@ QtObject {
                 })
             },
             KirigamiSettings.ConfigurationModule {
+                moduleId: "color"
+                text: qsTr("Color Picker")
+                icon.name: "color-picker"
+                page: () => Qt.createComponent("kitsu", "ColorPickerPage")
+                initialProperties: () => ({
+                    settings: root.settings
+                })
+            },
+            KirigamiSettings.ConfigurationModule {
                 moduleId: "overlay"
                 text: qsTr("Overlay")
                 icon.name: "window-duplicate"
@@ -95,6 +102,8 @@ QtObject {
                 root.glyphPicker.toggle();
             else if (surface === "translate")
                 root.toggleTranslator();
+            else if (surface === "color")
+                root.colorPicker.toggle();
             else if (surface === "overlay")
                 root.overlay.toggle();
             else

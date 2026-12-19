@@ -4,10 +4,9 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.layershell as LayerShell
 import kitsu
 
-OverlayWindow {
+FadingWindow {
     id: root
 
     required property ScreenTranslator translator
@@ -15,35 +14,8 @@ OverlayWindow {
     required property int boxOpacity
     readonly property var boxes: JSON.parse(root.translator.boxes)
 
-    property bool ready: false
-    property bool closing: false
-    property real presence: root.ready && !root.closing ? 1 : 0
-
-    function fadeOut(): void {
-        root.closing = true;
-        if (root.presence === 0)
-            root.translator.dismiss();
-    }
-
-    visible: true
-    inputAreas: root.closing ? [] : null
-    keyboard: root.closing ? LayerShell.Window.KeyboardInteractivityNone : LayerShell.Window.KeyboardInteractivityExclusive
-    onFrameSwapped: root.ready = true
-    onPresenceChanged: {
-        if (root.closing && root.presence === 0)
-            root.translator.dismiss();
-    }
-
-    Behavior on presence {
-        FadeAnimation {}
-    }
-
+    onFadedOut: root.translator.dismiss()
     Component.onCompleted: root.keyring.load()
-
-    Shortcut {
-        sequence: "Esc"
-        onActivated: root.fadeOut()
-    }
 
     component Region: Rectangle {
         required property var modelData

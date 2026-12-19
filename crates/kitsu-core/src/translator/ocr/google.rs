@@ -9,7 +9,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 use super::{Paragraph, Point, base_language, join_words};
-use crate::translator::Capture;
+use crate::capture::Capture;
 use crate::translator::http::post_json;
 
 const ENDPOINT: &str = "https://vision.googleapis.com/v1/images:annotate";

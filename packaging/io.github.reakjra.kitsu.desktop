@@ -6,7 +6,7 @@ Exec=plasma-kitsu settings
 Icon=io.github.reakjra.kitsu
 Categories=Qt;KDE;Utility;
 StartupNotify=false
-Actions=Glyphs;Translate;Overlay;
+Actions=Glyphs;Translate;Color;Overlay;
 
 [Desktop Action Glyphs]
 Name=Glyph Picker
@@ -17,6 +17,11 @@ X-KDE-Shortcuts=Meta+Alt+.
 Name=Translate Screen
 Exec=plasma-kitsu translate
 X-KDE-Shortcuts=Meta+Alt+T
+
+[Desktop Action Color]
+Name=Pick Color
+Exec=plasma-kitsu color
+X-KDE-Shortcuts=Meta+Alt+C
 
 [Desktop Action Overlay]
 Name=Toggle Overlay

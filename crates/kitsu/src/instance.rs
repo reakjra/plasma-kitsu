@@ -16,6 +16,7 @@ static REQUESTS: Mutex<Option<Receiver<Surface>>> = Mutex::new(None);
 pub enum Surface {
     Glyphs,
     Translate,
+    Color,
     Overlay,
     Settings,
 }
@@ -25,6 +26,7 @@ impl Surface {
         match self {
             Self::Glyphs => "glyphs",
             Self::Translate => "translate",
+            Self::Color => "color",
             Self::Overlay => "overlay",
             Self::Settings => "settings",
         }

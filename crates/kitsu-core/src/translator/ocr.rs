@@ -4,7 +4,8 @@ mod tesseract;
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 
-use super::{Capture, Translator};
+use super::Translator;
+use crate::capture::Capture;
 use crate::keyring::{ApiKey, ApiKeys};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]

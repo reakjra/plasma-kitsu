@@ -1,3 +1,4 @@
+use kitsu_core::color::ColorPicker;
 use kitsu_core::fps_limiter::FpsLimiter;
 use kitsu_core::glyphs::GlyphSource;
 use kitsu_core::overlay::Overlay;

@@ -34,9 +34,10 @@ use std::thread;
 use anyhow::{Error, Result};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
+use kitsu_core::capture::Capture;
 use kitsu_core::settings::Settings;
 use kitsu_core::toml_file::TomlFile;
-use kitsu_core::translator::{Capture, Screen, TranslatedBox};
+use kitsu_core::translator::TranslatedBox;
 
 const NO_BOXES: &str = "[]";
 
@@ -70,20 +71,14 @@ impl qobject::ScreenTranslator {
             self.dismiss();
             return;
         }
-        let screens = match serde_json::from_str::<Vec<Screen>>(&screens_json.to_string()) {
-            Ok(screens) => screens,
-            Err(error) => {
-                tracing::error!("bad screen list: {error}");
-                return;
-            }
-        };
 
         self.as_mut().set_loading(true);
         let run = self.run;
+        let screens_json = screens_json.to_string();
         let wanted = wanted.to_string();
         let qt_thread = self.qt_thread();
         thread::spawn(move || {
-            let capture = match Capture::take(&screens, &wanted) {
+            let capture = match Capture::take(&screens_json, &wanted) {
                 Ok(capture) => Arc::new(capture),
                 Err(error) => {
                     tracing::error!("cannot capture the screen: {error:#}");
@@ -111,10 +106,7 @@ impl qobject::ScreenTranslator {
     }
 
     fn show(mut self: Pin<&mut Self>, capture: Arc<Capture>) {
-        self.as_mut().set_image(QString::from(&format!(
-            "file://{}",
-            capture.path().display()
-        )));
+        self.as_mut().set_image(QString::from(&capture.url()));
         let screen = QString::from(&capture.screen);
         self.as_mut().rust_mut().get_mut().capture = Some(capture);
         self.set_screen(screen);

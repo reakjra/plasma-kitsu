@@ -7,13 +7,13 @@ use std::process::ExitCode;
 use clap::Parser;
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QString, QUrl};
 use cxx_qt_lib_extras::QApplication;
+use kitsu_core::APP_ID;
 use tracing_subscriber::EnvFilter;
 
 use crate::bridge::application::ffi::QGuiApplication as QtApplication;
 use crate::bridge::heap::limit_arenas;
 use crate::instance::{Instance, Surface};
 
-const DESKTOP_FILE: &str = "io.github.reakjra.kitsu";
 const STYLE_VARIABLE: &str = "QT_QUICK_CONTROLS_STYLE";
 
 #[derive(Parser)]
@@ -52,7 +52,7 @@ fn main() -> ExitCode {
     }
 
     let mut app = QApplication::new();
-    QGuiApplication::set_desktop_file_name(&QString::from(DESKTOP_FILE));
+    QGuiApplication::set_desktop_file_name(&QString::from(APP_ID));
     QtApplication::set_quit_on_last_window_closed(false);
 
     let mut engine = QQmlApplicationEngine::new();

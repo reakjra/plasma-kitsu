@@ -2,6 +2,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::color::ColorPicker;
 use crate::fps_limiter::FpsLimiter;
 use crate::glyphs::GlyphSource;
 use crate::overlay::Overlay;
@@ -15,6 +16,7 @@ use crate::translator::Translator;
 pub struct Settings {
     pub glyph_picker: GlyphPicker,
     pub translator: Translator,
+    pub color_picker: ColorPicker,
     pub overlay: Overlay,
     pub resources: Resources,
     pub fps_limiter: FpsLimiter,

@@ -43,41 +43,49 @@ Item {
     readonly property var widgets: [
         {
             identifier: "crosshair",
+            source: Qt.resolvedUrl("widgets/CrosshairWidget.qml"),
             title: qsTr("Crosshair"),
             icon: "crosshairs"
         },
         {
             identifier: "notes",
+            source: Qt.resolvedUrl("widgets/NotesWidget.qml"),
             title: qsTr("Notes"),
             icon: "knotes"
         },
         {
             identifier: "volumeMixer",
+            source: Qt.resolvedUrl("widgets/VolumeMixerWidget.qml"),
             title: qsTr("Volume Mixer"),
             icon: "kmix"
         },
         {
             identifier: "media",
+            source: Qt.resolvedUrl("widgets/MediaWidget.qml"),
             title: qsTr("Media"),
             icon: "emblem-music-symbolic"
         },
         {
             identifier: "floatingImage",
+            source: Qt.resolvedUrl("widgets/FloatingImageWidget.qml"),
             title: qsTr("Floating Image"),
             icon: "viewimage"
         },
         {
             identifier: "fpsLimiter",
+            source: Qt.resolvedUrl("widgets/FpsLimiterWidget.qml"),
             title: qsTr("FPS Limiter"),
             icon: "speedometer"
         },
         {
             identifier: "resources",
+            source: Qt.resolvedUrl("widgets/ResourcesWidget.qml"),
             title: qsTr("Resources"),
             icon: "utilities-system-monitor"
         },
         {
             identifier: "processMonitor",
+            source: Qt.resolvedUrl("widgets/ProcessMonitorWidget.qml"),
             title: qsTr("Process Monitor"),
             icon: "view-process-all"
         }

@@ -41,6 +41,7 @@ Written stuff like notes wont be removed though
 | --- | --- | --- |
 | Meta+Alt+. | `plasma-kitsu glyphs` | Glyphs picker |
 | Meta+Alt+T | `plasma-kitsu translate` | screencopies the whole screen and translates it with the OCR |
+| Meta+Alt+C | `plasma-kitsu color` | Color picker |
 | Meta+Alt+G | `plasma-kitsu overlay` | Toggle the overlay |
 | | `plasma-kitsu settings` | Settings app |
 

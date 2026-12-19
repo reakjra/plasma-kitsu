@@ -2,6 +2,7 @@ use image::{Rgb, RgbImage};
 use serde::Serialize;
 
 use super::Point;
+use crate::color::{Color, hex};
 
 const TEXT_PERCENTILE: usize = 95;
 
@@ -53,22 +54,18 @@ impl Colors {
     }
 }
 
-fn distance(a: &Rgb<u8>, b: &Rgb<u8>) -> u32 {
+fn distance(a: &Color, b: &Color) -> u32 {
     a.0.iter()
         .zip(b.0)
         .map(|(a, b)| u32::from(a.abs_diff(b)).pow(2))
         .sum()
 }
 
-fn median(pixels: &mut [Rgb<u8>]) -> Rgb<u8> {
+fn median(pixels: &mut [Color]) -> Color {
     let middle = pixels.len() / 2;
     Rgb([0, 1, 2].map(|channel| {
         pixels
             .select_nth_unstable_by_key(middle, |pixel| pixel[channel])
             .1[channel]
     }))
-}
-
-fn hex(Rgb([red, green, blue]): Rgb<u8>) -> String {
-    format!("#{red:02x}{green:02x}{blue:02x}")
 }
